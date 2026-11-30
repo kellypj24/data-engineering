@@ -350,7 +350,7 @@ wheels = [
 
 [[package]]
 name = "apache-airflow-providers-amazon"
-version = "9.40.0"
+version = "9.41.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "apache-airflow" },
@@ -370,9 +370,9 @@ dependencies = [
     { name = "sagemaker-studio" },
     { name = "watchtower" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fe/eb/aa35e50bbe7571abbc6119d54bf8598c1419c827545e40f1656815434dfe/apache_airflow_providers_amazon-9.40.0.tar.gz", hash = "sha256:a94fb29f645fe6f8d33f18446ee383614282659f59cf0e624cf696543a98bdb5", size = 2440512, upload-time = "2026-11-12T17:21:30.426Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/df/d9/1015f0bb4136dd8168dc403e5d9908587a0475c0ae254d01dbc4d6a356ec/apache_airflow_providers_amazon-9.41.0.tar.gz", hash = "sha256:1ebfa1716912742df9383f0d6880db65c717dac80b7343b2d2ca6eb30b67a3e2", size = 2456084, upload-time = "2026-11-23T19:16:39.341Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5f/7b/a892e7dcfb64275560fec2c793e4e8f0858d9ec040deca36d4b8a8042f13/apache_airflow_providers_amazon-9.40.0-py3-none-any.whl", hash = "sha256:5754e794f16af7ec558f8b42918627964f1386e39a1a59f516005eb273e8ab70", size = 850837, upload-time = "2026-11-12T17:21:27.156Z" },
+    { url = "https://files.pythonhosted.org/packages/81/03/fa2056f55e159cb4f6ef984f9fd77a7fcd5b1ccf8b0a915f4947ad39fd20/apache_airflow_providers_amazon-9.41.0-py3-none-any.whl", hash = "sha256:b2c431c34d9b23b70419790ccda974f3ed9e99fd9e00d32ccfdf7e1a05e6f66b", size = 855552, upload-time = "2026-11-23T19:16:10.263Z" },
 ]
 
 [[package]]
