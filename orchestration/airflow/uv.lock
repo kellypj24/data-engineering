@@ -494,7 +494,7 @@ wheels = [
 
 [[package]]
 name = "apache-airflow-providers-snowflake"
-version = "6.20.0"
+version = "6.21.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "apache-airflow" },
@@ -510,9 +510,9 @@ dependencies = [
     { name = "snowflake-sqlalchemy" },
     { name = "sqlalchemy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/20/75/890411b8dd4d6af0f244d280ade0bd4d081c077e156d936b7776fee1fb1e/apache_airflow_providers_snowflake-6.20.0.tar.gz", hash = "sha256:a39fbbf421b48a15aa3889ccd144009b3ac23801133b33055bcaac0912ae2a5c", size = 169170, upload-time = "2026-10-24T18:48:57.332Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a2/8f/3bf363f5d1a855a6bad26bc4101847979ec78421ff25e29087fc35a0f9cb/apache_airflow_providers_snowflake-6.21.0.tar.gz", hash = "sha256:ff0fc18d12d899d3f6a122080532342a90967fd5ca1f412836345aaf9d984b96", size = 184748, upload-time = "2026-11-09T18:25:56.733Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8a/4a/db486716ac612d4011a947f98f606186f985e5918a82b592fe49d6002376/apache_airflow_providers_snowflake-6.20.0-py3-none-any.whl", hash = "sha256:400f17b268d19bb1a8a8eb539c1c8511ef537626c33fccf1d635cb817a56b5f0", size = 88981, upload-time = "2026-10-24T18:48:31.106Z" },
+    { url = "https://files.pythonhosted.org/packages/cd/e0/777f89e01b97e968d08644bccd1715804d689b07071ccf313bd2f0994085/apache_airflow_providers_snowflake-6.21.0-py3-none-any.whl", hash = "sha256:54ed779de65630ef844104db0d1bd72a169af5afc68b0f8809327b327f3ce3eb", size = 94752, upload-time = "2026-11-09T18:25:25.718Z" },
 ]
 
 [[package]]
