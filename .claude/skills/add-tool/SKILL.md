@@ -55,8 +55,8 @@ All five, or the tool is invisible to some part of the system.
    matrix, the tool directory in the `lockfiles` job's list, and the new job in `ci-success`'s `needs` list (`ci-success` fails
    if that list drifts from the workflow's jobs). If the tool participates in cross-paradigm impact (e.g. a transform
    tool that orchestrators wrap), update `resolve-impacts` too.
-3. **`.github/dependabot.yml`** — add a `package-ecosystem: uv` entry pointing at
-   the tool directory. Use `uv`, never `pip`: the `pip` ecosystem updates
+3. **`.github/dependabot.yml`** — add the tool directory to the `directories` list of the
+   shared `package-ecosystem: uv` entry. Use `uv`, never `pip`: the `pip` ecosystem updates
    `pyproject.toml` but leaves `uv.lock` untouched, and the `lockfiles` CI job
    will fail on the resulting drift.
 4. **Root `README.md`** — add a row to the tool table (`| Role | Tool | Description | Status |`).

@@ -84,8 +84,8 @@ def test_repo_is_fully_wired():
         ),
         (
             ".github/dependabot.yml",
-            "directory: /orchestration/airflow",
-            "directory: /orchestration/airflow-renamed",
+            "- /orchestration/airflow\n",
+            "- /orchestration/airflow-renamed\n",
             "airflow: not wired into dependabot.yml (package-ecosystem: uv)",
         ),
         (

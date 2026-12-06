@@ -37,6 +37,10 @@ _Updated 2026-12-06._
 
 ## Open decisions
 
+- Dependabot grouping (`.github/dependabot.yml`): the grouped PR title format is
+  undocumented. After the first weekly run, check the titles against `lab roll chores`
+  (light-labs `_TITLE`), which reads `from X to Y in /dir`; unparsed titles are tiered
+  `major`.
 - `DEPS_PR_TOKEN` secret, or allow Actions to create PRs, so the compile gate opens PRs
   instead of issues (#19).
 - `ANTHROPIC_API_KEY` secret for Claude PR review (#10) and scheduled reviews (#11); both

@@ -175,7 +175,7 @@ Every tool has its own test suite using its native test framework. All tests use
 GitHub Actions workflows with intelligent change detection:
 
 - **`ci.yml`** — Detects which tools changed and runs only the relevant tests. Includes cross-paradigm impact detection: dbt or Airbyte changes also trigger orchestrator tests (since Dagster, Airflow, and Prefect all wrap dbt and Airbyte). `test-airbyte` runs `terraform fmt -check`, `validate`, and `test`. Lint runs `ruff check` and `ruff format --check`; the dbt job builds the whole example project on its fixtures; a `lockfiles` job enforces `uv lock --check` for every tool; `exposures-drift` fails when the dbt exposures generated from file-export configs are stale; `wiring` fails when a tool is missing from any shared surface; `hooks` runs the root `.pre-commit-config.yaml` (install locally with `uvx pre-commit install`) so local and CI checks match. A fan-in `CI Success` job is the single required check, enforced by a ruleset no one can bypass.
-- **`dependabot.yml`** — Weekly updates for Python (`uv` ecosystem, so `uv.lock` moves with `pyproject.toml`; the dbt tool is `lockfile-only`, since its floors track `require-dbt-version`), Terraform, and GitHub Actions.
+- **`dependabot.yml`** — Weekly updates for Python (`uv` ecosystem, so `uv.lock` moves with `pyproject.toml`; the dbt tool is `lockfile-only`, since its floors track `require-dbt-version`), Terraform, and GitHub Actions. The Python tools share one entry with `group-by: dependency-name`: one PR per dependency across every tool that uses it; the other entries group minor and patch bumps.
 
 ---
 
@@ -188,7 +188,7 @@ Each role directory contains a `_template/` subdirectory. It holds a **README th
 3. Wire it into all five shared surfaces, or it will be invisible to part of the system:
    - root `justfile` — the `mod` import plus the aggregate `test` / `lint` / `fmt` / `fmt-check` recipes
    - `.github/workflows/ci.yml` — a `paths-filter` entry, a `test-<tool>` job, a `lint` matrix row, and the `lockfiles` job's list
-   - `.github/dependabot.yml` — a `package-ecosystem: uv` entry (never `pip`; it skips `uv.lock`)
+   - `.github/dependabot.yml` — the tool's directory in the shared `package-ecosystem: uv` entry's `directories` list (never `pip`; it skips `uv.lock`)
    - this README's tool table
    - root `CLAUDE.md`, only if the tool introduces a new convention
 4. Verify: `just --list`, `just check-wiring`, `just <tool>::test`, `just <tool>::lint`, and `uv lock --check`

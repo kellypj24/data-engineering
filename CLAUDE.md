@@ -83,7 +83,7 @@ role must provide. It is not a code skeleton; there is nothing to copy.
 3. Wire into the root `justfile`: the `mod` import and the aggregate recipes
 4. Wire into `.github/workflows/ci.yml`: paths-filter entry, `test-<tool>` job,
    `lint` matrix row, `lockfiles` job list
-5. Wire into `.github/dependabot.yml` with `package-ecosystem: uv` (not `pip` —
+5. Add the directory to the shared `package-ecosystem: uv` entry in `.github/dependabot.yml` (not `pip` —
    `pip` leaves `uv.lock` untouched and the `lockfiles` job will fail)
 6. Update the root README tool table, add a `lint-<tool>` hook to the root `.pre-commit-config.yaml` (and to the `SKIP` list of ci.yml's `hooks` job), and a `<tool>` entry to `.github/labeler.yml`
 7. Verify: `just --list`, `just check-wiring`, `just <tool>::test`, `uv lock --check`

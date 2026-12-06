@@ -116,8 +116,9 @@ def check(root: Path) -> list[str]:
     }
     lockfile_script = step_text(ci_jobs.get("lockfiles", {}))
     updates = [
-        (u["package-ecosystem"], u["directory"].strip("/"))
+        (u["package-ecosystem"], d.strip("/"))
         for u in dependabot["updates"]
+        for d in u.get("directories") or [u["directory"]]
     ]
 
     problems = []
