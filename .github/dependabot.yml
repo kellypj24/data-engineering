@@ -9,90 +9,65 @@ version: 2
 #
 # The `uv` ecosystem updates pyproject.toml and uv.lock together. The `lockfiles`
 # job in ci.yml enforces the invariant regardless of what opens the PR.
+#
+# Grouping. The tools share most dependencies (ruff, pytest, boto3, dbt-core), so
+# one entry per directory opened one PR per tool for the same bump. The tools now
+# share one entry, and `group-by: dependency-name` opens one PR per dependency
+# covering every directory that uses it, at every SemVer level. Directories whose
+# constraints on a dependency are incompatible still get separate PRs.
 updates:
   - package-ecosystem: uv
-    directory: /orchestration/dagster
+    directories:
+      - /orchestration/dagster
+      - /orchestration/airflow
+      - /orchestration/prefect
+      - /orchestration/temporal
+      - /extract_load/dlt
+      - /delivery/file-export
+      - /tooling/sensitive-scan
+      - /tooling/claude-review
+      - /tooling/release-diff
+      - /tooling/dagster-status
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: uv
-    directory: /orchestration/airflow
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: uv
-    directory: /orchestration/prefect
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: uv
-    directory: /orchestration/temporal
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: uv
-    directory: /extract_load/dlt
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: uv
-    directory: /delivery/file-export
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: uv
-    directory: /tooling/sensitive-scan
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: uv
-    directory: /tooling/claude-review
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: uv
-    directory: /tooling/release-diff
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: uv
-    directory: /tooling/dagster-status
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 10
+    groups:
+      python:
+        group-by: dependency-name
 
   # Lock only: the pyproject floors are tied to `require-dbt-version` and the
-  # .pre-commit-config.yaml pins, so they must not move with each bump.
+  # .pre-commit-config.yaml pins, so they must not move with each bump. The
+  # strategy is set per entry, so this directory cannot join the entry above and
+  # its bumps (duckdb included) arrive as their own PRs.
   - package-ecosystem: uv
     directory: /transformation/dbt
     versioning-strategy: lockfile-only
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      dbt-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
 
   - package-ecosystem: terraform
-    directory: /extract_load/airbyte/terraform
+    directories:
+      - /extract_load/airbyte/terraform
+      - /infrastructure/terraform/snowflake
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
-
-  - package-ecosystem: terraform
-    directory: /infrastructure/terraform/snowflake
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 3
+    groups:
+      terraform-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      actions-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
