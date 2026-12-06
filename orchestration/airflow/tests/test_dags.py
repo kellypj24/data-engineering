@@ -71,4 +71,4 @@ class TestDagConfigurations:
     def test_s3_sensor_has_no_schedule(self, dagbag):
         """S3 sensor DAG should be externally triggered (no schedule)."""
         dag = dagbag.dags["s3_file_sensor"]
-        assert dag.schedule_interval is None or dag.timetable is not None
+        assert dag.schedule is None

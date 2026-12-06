@@ -16,7 +16,7 @@ os.environ["AIRFLOW__CORE__LOAD_EXAMPLES"] = "False"
 @pytest.fixture(scope="session")
 def dagbag():
     """Load all DAGs via DagBag for validation tests."""
-    from airflow.models import DagBag
+    from airflow.dag_processing.dagbag import DagBag
 
     dag_folder = os.path.join(os.path.dirname(__file__), "..", "dags")
-    return DagBag(dag_folder=dag_folder, include_examples=False)
+    return DagBag(dag_folder=dag_folder)
