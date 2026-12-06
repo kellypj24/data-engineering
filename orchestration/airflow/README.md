@@ -54,8 +54,8 @@ orchestration/airflow/
 │       ├── __init__.py
 │       └── s3_file_sensor.py    # S3 file arrival sensor DAG
 ├── plugins/                     # Custom Airflow plugins
-├── docker-compose.yml           # Full Airflow stack (webserver, scheduler, postgres)
-├── Dockerfile                   # Custom image based on apache/airflow:2.8-python3.11
+├── docker-compose.yml           # Airflow stack (api-server, scheduler, dag-processor, postgres)
+├── Dockerfile                   # Custom image based on apache/airflow:3.4.0-python3.13
 ├── pyproject.toml               # Python dependencies
 └── README.md
 ```
@@ -65,28 +65,30 @@ orchestration/airflow/
 ### Docker Compose (quickstart)
 
 ```bash
-# Start Airflow (Postgres, webserver, scheduler)
-docker compose up -d
+# Build the image and start Airflow (Postgres, API server, scheduler, DAG processor)
+docker compose up -d --build
 
 # Wait for initialization to complete, then open the UI
 # http://localhost:8080 (admin / admin)
 ```
 
+The stack runs the image built from the `Dockerfile` (Airflow 3.4 with the providers and
+dbt the DAGs import), not the stock `apache/airflow` image. Set `AIRFLOW_JWT_SECRET` to
+replace the local-only value the services share for task tokens. No dbt project is
+mounted: mount one at `DBT_PROJECT_DIR` (`/opt/dbt`) before running the dbt DAGs.
+
 ### Custom Docker Image
 
 ```bash
-# Build the custom image with all providers and dbt
+# Build the image on its own, e.g. to push it to a registry
 docker build -t airflow-custom .
-
-# Use the custom image in docker-compose.yml by setting:
-#   image: airflow-custom
 ```
 
 ### Local Development
 
 ```bash
 # Install dependencies with uv
-uv pip install ".[dev]"
+uv sync --dev
 
 # Run tests
 uv run pytest

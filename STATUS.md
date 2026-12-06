@@ -3,7 +3,7 @@
 Current state only; history is in git and the PRs. Update this file in the same PR as the
 work it describes.
 
-_Updated 2026-10-30._
+_Updated 2026-12-06._
 
 ## Now
 
@@ -15,9 +15,11 @@ _Updated 2026-10-30._
   `dlt[duckdb]`) and writes only its own pipeline files.
 - Python is pinned per tool (`.python-version`, 3.13). `just pins` and CI fail on a tool
   without a pin or a Dockerfile or workflow that differs; `python-next.yml` runs each
-  tool's tests on the next minor weekly. Known lag: the airflow image stays on
-  `apache/airflow:2.8-python3.11` (exempt, an Airflow upgrade); every tool's
-  `requires-python` floor (3.11) is untested.
+  tool's tests on the next minor weekly. Known lag: every tool's `requires-python`
+  floor (3.11) is untested.
+- Airflow is on 3.4 (#430): DAGs use `airflow.sdk` imports, the image is
+  `apache/airflow:3.4.0-python3.13` (no pin exemption left), and the compose stack runs
+  api-server, scheduler and dag-processor from the built image.
 
 ## Next
 

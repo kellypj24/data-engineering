@@ -7,8 +7,8 @@ Mirrors the Dagster airbyte asset pattern.
 import os
 
 import pendulum
-from airflow.decorators import dag
 from airflow.providers.airbyte.operators.airbyte import AirbyteTriggerSyncOperator
+from airflow.sdk import dag
 
 AIRBYTE_CONNECTION_ID = os.environ.get(
     "AIRBYTE_CONNECTION_ID", "your-airbyte-connection-uuid"

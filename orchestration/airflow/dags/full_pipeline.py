@@ -14,10 +14,9 @@ import os
 from datetime import UTC, datetime, timedelta
 
 import pendulum
-from airflow.decorators import dag, task
-from airflow.operators.bash import BashOperator
 from airflow.providers.airbyte.operators.airbyte import AirbyteTriggerSyncOperator
-from airflow.utils.task_group import TaskGroup
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import TaskGroup, dag, task
 
 AIRBYTE_CONNECTION_ID = os.environ.get(
     "AIRBYTE_CONNECTION_ID", "your-airbyte-connection-uuid"

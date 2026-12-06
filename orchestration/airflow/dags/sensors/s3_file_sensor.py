@@ -7,8 +7,8 @@ when a file is detected. Mirrors the Dagster S3 sensor pattern.
 import os
 
 import pendulum
-from airflow.decorators import dag, task
 from airflow.providers.amazon.aws.sensors.s3 import S3KeySensor
+from airflow.sdk import dag, task
 
 S3_BUCKET = os.environ.get("S3_BUCKET", "my-data-lake-landing")
 S3_PREFIX = os.environ.get("S3_PREFIX", "inbound/")
