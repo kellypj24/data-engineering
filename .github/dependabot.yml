@@ -34,6 +34,13 @@ updates:
     groups:
       python:
         group-by: dependency-name
+    # The `[build-system] requires` floors. They are `>=` ranges and uv.lock does not
+    # hold build dependencies, so a bump has nothing to write: the updater raised
+    # "No files have changed!" for each and marked the whole weekly run failed, though
+    # its other PRs opened. Raise a floor by hand when a tool needs a newer backend.
+    ignore:
+      - dependency-name: setuptools
+      - dependency-name: wheel
 
   # Lock only: the pyproject floors are tied to `require-dbt-version` and the
   # .pre-commit-config.yaml pins, so they must not move with each bump. The
