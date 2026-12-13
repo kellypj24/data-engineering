@@ -8,6 +8,11 @@ name: Label PRs
 # That is safe only because no PR code is ever checked out or run: the
 # checkout below is the base branch (the default ref for this event), and the
 # title is read from env.
+#
+# GitHub blocks pull_request_target on public repos by default (enforced 2026-12-02;
+# the run ends in startup_failure). The repo Actions policy "Allow pull_request_target
+# for PR title and Label PRs" (Settings > Actions > Policies) allows it for this
+# workflow and pr-title.yml by path; a renamed or new pull_request_target workflow needs adding.
 
 on:
   pull_request_target:

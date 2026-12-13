@@ -9,6 +9,11 @@ name: PR title
 # pull_request_target so Dependabot and fork PRs can be commented on. Nothing
 # is checked out, and the title reaches the actions only as event data, never
 # through a shell.
+#
+# GitHub blocks pull_request_target on public repos by default (enforced 2026-12-02;
+# the run ends in startup_failure). The repo Actions policy "Allow pull_request_target
+# for PR title and Label PRs" (Settings > Actions > Policies) allows it for this
+# workflow and labeler.yml by path; a renamed or new pull_request_target workflow needs adding.
 
 on:
   pull_request_target:
