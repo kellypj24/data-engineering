@@ -1,9 +1,8 @@
 name: Python next
 
 # The canary: each tool's tests on the minor after the one its .python-version pins,
-# weekly. A red job means a dependency or the tool isn't ready for that Python (3.14
-# breaks dagster's tests at collection today). Nothing blocks on this workflow; it says
-# so before a pin moves.
+# weekly. A red job means a dependency or the tool isn't ready for that Python. Nothing
+# blocks on this workflow; it says so before a pin moves.
 on:
   schedule:
     - cron: "23 14 * * 1"
@@ -43,5 +42,20 @@ jobs:
         run: |
           pin="$(cat .python-version)"
           echo "UV_PYTHON=${pin%.*}.$(( ${pin#*.} + 1 ))" >> "$GITHUB_ENV"
+      - name: Parse the dbt project
+        # As in ci.yml's test-dagster: the dbt assets load from target/manifest.json and
+        # one test runs `dbt parse` from Dagster's venv, which needs the dbt packages.
+        # The dbt tool runs on its own pin here; only Dagster's venv is on the next minor.
+        if: matrix.dir == 'orchestration/dagster'
+        working-directory: transformation/dbt
+        env:
+          DBT_PROFILES_DIR: .
+        run: |
+          unset UV_PYTHON
+          uv sync --dev
+          uv run dbt deps
+          uv run dbt parse
       - run: uv sync --dev
       - run: uv run pytest tests/ -q --tb=short
+        env:
+          DAGSTER_REQUIRE_DBT_MANIFEST: ${{ matrix.dir == 'orchestration/dagster' && '1' || '' }}
