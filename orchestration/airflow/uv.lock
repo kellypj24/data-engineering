@@ -392,7 +392,7 @@ wheels = [
 
 [[package]]
 name = "apache-airflow-providers-amazon"
-version = "9.41.0"
+version = "9.42.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "apache-airflow" },
@@ -412,9 +412,9 @@ dependencies = [
     { name = "sagemaker-studio" },
     { name = "watchtower" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/df/d9/1015f0bb4136dd8168dc403e5d9908587a0475c0ae254d01dbc4d6a356ec/apache_airflow_providers_amazon-9.41.0.tar.gz", hash = "sha256:1ebfa1716912742df9383f0d6880db65c717dac80b7343b2d2ca6eb30b67a3e2", size = 2456084, upload-time = "2026-11-23T19:16:39.341Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/c8/7a96ba6feb1f2c9e98a72a6c7941332e8225695233fff8da69f277d859bc/apache_airflow_providers_amazon-9.42.0.tar.gz", hash = "sha256:6b522f4d0ff25d5101ea7b700758af5a230f131abd7671e728b5e18cb6f36721", size = 2485466, upload-time = "2026-12-08T20:00:18.204Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/81/03/fa2056f55e159cb4f6ef984f9fd77a7fcd5b1ccf8b0a915f4947ad39fd20/apache_airflow_providers_amazon-9.41.0-py3-none-any.whl", hash = "sha256:b2c431c34d9b23b70419790ccda974f3ed9e99fd9e00d32ccfdf7e1a05e6f66b", size = 855552, upload-time = "2026-11-23T19:16:10.263Z" },
+    { url = "https://files.pythonhosted.org/packages/11/b4/257efee23312c7f099b7e0dae8f5e306ee2116ef334cbd5fc714ac305f20/apache_airflow_providers_amazon-9.42.0-py3-none-any.whl", hash = "sha256:2107fdb640f5def42746a442b8f3b819b409c9b7bd7c244afcf7d5ed5ea9e167", size = 865545, upload-time = "2026-12-08T19:59:36.921Z" },
 ]
 
 [[package]]
@@ -1465,11 +1465,11 @@ wheels = [
 
 [[package]]
 name = "fsspec"
-version = "2026.2.0"
+version = "2026.9.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/51/7c/f60c259dcbf4f0c47cc4ddb8f7720d2dcdc8888c8e5ad84c73ea4531cc5b/fsspec-2026.2.0.tar.gz", hash = "sha256:6544e34b16869f5aacd5b90bdf1a71acb37792ea3ddf6125ee69a22a53fb8bff", size = 313441, upload-time = "2026-02-05T21:50:53.743Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/77/cd/9be253869fc42e764de7f3dedd6969af7d44ff9c3375214a3442a6f3fc08/fsspec-2026.9.0.tar.gz", hash = "sha256:0f08147951c8cb31d844c3547d631053b127863b60be04cf06e121333ee0e2fe", size = 333545, upload-time = "2026-09-18T17:50:42.825Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e6/ab/fb21f4c939bb440104cc2b396d3be1d9b7a9fd3c6c2a53d98c45b3d7c954/fsspec-2026.2.0-py3-none-any.whl", hash = "sha256:98de475b5cb3bd66bedd5c4679e87b4fdfe1a3bf4d707b151b3c07e58c9a2437", size = 202505, upload-time = "2026-02-05T21:50:51.819Z" },
+    { url = "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl", hash = "sha256:8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f", size = 221738, upload-time = "2026-09-18T17:50:41.341Z" },
 ]
 
 [[package]]
@@ -3427,18 +3427,18 @@ wheels = [
 
 [[package]]
 name = "pyathena"
-version = "3.27.2"
+version = "5.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "boto3" },
     { name = "botocore" },
     { name = "fsspec" },
-    { name = "python-dateutil" },
     { name = "tenacity" },
+    { name = "tzdata" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/88/4f/e29c4fca317ec887f0abcc19043cf712cebd8b53f5edb1d3b1a58abf6604/pyathena-3.27.2.tar.gz", hash = "sha256:0994bb3600aeace81435ad75171a92911c5c042e2d57ee7420541a59954f663e", size = 114574, upload-time = "2026-02-15T08:21:21.081Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c5/f2/1d1160ad8b5e68fde614febbabb53cc0dbc92ba9d176c31c51844a5f2a9a/pyathena-5.0.0.tar.gz", hash = "sha256:cc5fb84634359e1a1f50c5c6e9db0b2e51ec97df119309af9a72621d3a4046ec", size = 526901, upload-time = "2026-12-04T15:49:38.677Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/00/76/d410f2a2cabdbc5c33f2c513d04ba8a095f19033161274f2620143fddd91/pyathena-3.27.2-py3-none-any.whl", hash = "sha256:e795dd6d157bc29b5ab47caeee0babc29b9dfd786ea787f9210eac9f185053c6", size = 153582, upload-time = "2026-02-15T08:21:19.219Z" },
+    { url = "https://files.pythonhosted.org/packages/56/c3/a256b22ea69fd25fc562a01fb4f6c7ce426337a9791c4e1ec44dd336218e/pyathena-5.0.0-py3-none-any.whl", hash = "sha256:e07f2b33d4fb6749c248122ab704dd8b7a90ff5d40f2e8573b7be2792cde59b9", size = 613264, upload-time = "2026-12-04T15:49:36.969Z" },
 ]
 
 [[package]]
