@@ -21,11 +21,13 @@ _Updated 2026-12-13._
   `apache/airflow:3.4.0-python3.13` (no pin exemption left), and the compose stack runs
   api-server, scheduler and dag-processor from the built image.
 - CI's Terraform is pinned after HashiCorp's CI breach (HCSEC-2026-64, 2026-12-05):
-  `hashicorp/setup-terraform` by commit (v4.0.1) and the CLI at 1.17.3
-  (`TERRAFORM_VERSION` in `ci.yml`, raised by hand). Both predate the breach.
-  Dependabot is on hold for them (`HOLD (HCSEC-2026-64)` in `dependabot.yml`): no
-  version-update PRs for the `terraform` entry or for `hashicorp/*` Actions, so
-  `lab roll chores` has none to merge. Lift both when HashiCorp closes the bulletin.
+  `hashicorp/setup-terraform` by commit (v4.0.1) and the CLI at 1.17.3 in
+  `.terraform-version`. Both predate the breach. `terraform-version-update.yml`
+  proposes CLI bumps weekly (newest stable release at least 14 days old).
+- HCSEC-2026-64 hold (`HOLD (HCSEC-2026-64)` in `dependabot.yml`): no version-update
+  PRs for the `terraform` entry or for `hashicorp/*` Actions, and no CLI bump proposals.
+  Draft #474 lifts it; merge it once HashiCorp closes the bulletin. Roll in light-labs
+  watches the bulletin and holds any such PR that still opens (security updates).
 
 ## Next
 
@@ -51,9 +53,6 @@ _Updated 2026-12-13._
   instead of issues (#19).
 - `ANTHROPIC_API_KEY` secret for Claude PR review (#10) and scheduled reviews (#11); both
   skip cleanly without it.
-- Lifting the HCSEC-2026-64 hold: nothing watches the bulletin, and nothing tracks
-  `TERRAFORM_VERSION` afterwards (Dependabot does not read it). Not decided: who checks
-  the bulletin, and what proposes CLI bumps once the hold is off.
 
 ## Blocked on
 

@@ -1,0 +1,83 @@
+name: Terraform version update
+
+# Dependabot does not read .terraform-version (the exact Terraform CLI that
+# ci.yml installs), so the bump is proposed here, weekly, on Dependabot's day.
+# .github/scripts/terraform_pin.py picks the newest stable release that is at
+# least 14 days old, and nothing while dependabot.yml carries a `HOLD (<id>)`.
+#
+# PRs need a token: this repo does not let GITHUB_TOKEN open PRs, and a PR
+# opened with GITHUB_TOKEN would not trigger CI anyway. With a DEPS_PR_TOKEN
+# secret (contents + pull requests read/write) the run keeps one PR; without
+# one it keeps a tracker issue with the command to apply.
+#
+# workflow_dispatch logs the result and changes nothing unless open_pr is set.
+
+on:
+  schedule:
+    - cron: "20 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      open_pr:
+        description: Open/update the PR (or issue) instead of only logging the result
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+# Serialise, never cancel: two runs must not race on the same branch.
+concurrency:
+  group: terraform-version-update
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    env:
+      HAS_DEPS_PR_TOKEN: ${{ secrets.DEPS_PR_TOKEN != '' }}
+      PUBLISH: ${{ github.event_name == 'schedule' || inputs.open_pr }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pin
+        name: Newest release past the cooldown
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/terraform_pin.py --write
+      - name: Open or update the PR
+        if: steps.pin.outputs.latest != '' && env.PUBLISH == 'true' && env.HAS_DEPS_PR_TOKEN == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.DEPS_PR_TOKEN }}
+          branch: deps/terraform-version
+          add-paths: .terraform-version
+          commit-message: "chore(deps): bump Terraform CLI from ${{ steps.pin.outputs.pin }} to ${{ steps.pin.outputs.latest }}"
+          title: "chore(deps): bump Terraform CLI from ${{ steps.pin.outputs.pin }} to ${{ steps.pin.outputs.latest }}"
+          body: |
+            Terraform ${{ steps.pin.outputs.latest }} is the newest stable release at least 14 days old
+            (`.github/workflows/terraform-version-update.yml`). Read its release notes at
+            https://github.com/hashicorp/terraform/releases/tag/v${{ steps.pin.outputs.latest }};
+            CI runs `fmt`, `validate` and `test` on it.
+          delete-branch: true
+      - name: Without a token, keep an issue instead
+        if: env.PUBLISH == 'true' && env.HAS_DEPS_PR_TOKEN != 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PIN: ${{ steps.pin.outputs.pin }}
+          LATEST: ${{ steps.pin.outputs.latest }}
+        run: |
+          {
+            echo "Terraform $LATEST is the newest stable release at least 14 days old; \`.terraform-version\` pins $PIN."
+            echo "No \`DEPS_PR_TOKEN\` secret is set, so no PR was opened. Apply it with:"
+            echo
+            echo '```bash'
+            echo "echo $LATEST > .terraform-version"
+            echo '```'
+            echo
+            echo "Release notes: https://github.com/hashicorp/terraform/releases/tag/v$LATEST"
+          } > terraform-issue.md
+          python3 .github/scripts/tracker_issue.py \
+            --marker "[terraform-version-update]" --label dependencies \
+            --title "Terraform CLI upgrade available" \
+            --body-file terraform-issue.md \
+            --state ${{ steps.pin.outputs.latest != '' && 'open' || 'closed' }}
