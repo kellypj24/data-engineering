@@ -23,6 +23,9 @@ _Updated 2026-12-13._
 - CI's Terraform is pinned after HashiCorp's CI breach (HCSEC-2026-64, 2026-12-05):
   `hashicorp/setup-terraform` by commit (v4.0.1) and the CLI at 1.17.3
   (`TERRAFORM_VERSION` in `ci.yml`, raised by hand). Both predate the breach.
+  Dependabot is on hold for them (`HOLD (HCSEC-2026-64)` in `dependabot.yml`): no
+  version-update PRs for the `terraform` entry or for `hashicorp/*` Actions, so
+  `lab roll chores` has none to merge. Lift both when HashiCorp closes the bulletin.
 
 ## Next
 
@@ -48,10 +51,9 @@ _Updated 2026-12-13._
   instead of issues (#19).
 - `ANTHROPIC_API_KEY` secret for Claude PR review (#10) and scheduled reviews (#11); both
   skip cleanly without it.
-- Dependabot during HCSEC-2026-64: the `terraform` entry (Snowflake and Airbyte providers,
-  neither built by HashiCorp) and `github-actions` bumps of `setup-terraform` still open
-  weekly PRs. HashiCorp asks for no automated upgrades until it closes the bulletin;
-  pause either, or keep reviewing each PR by hand.
+- Lifting the HCSEC-2026-64 hold: nothing watches the bulletin, and nothing tracks
+  `TERRAFORM_VERSION` afterwards (Dependabot does not read it). Not decided: who checks
+  the bulletin, and what proposes CLI bumps once the hold is off.
 
 ## Blocked on
 
