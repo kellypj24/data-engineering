@@ -3,7 +3,7 @@
 Current state only; history is in git and the PRs. Update this file in the same PR as the
 work it describes.
 
-_Updated 2026-12-06._
+_Updated 2026-12-13._
 
 ## Now
 
@@ -20,6 +20,9 @@ _Updated 2026-12-06._
 - Airflow is on 3.4 (#430): DAGs use `airflow.sdk` imports, the image is
   `apache/airflow:3.4.0-python3.13` (no pin exemption left), and the compose stack runs
   api-server, scheduler and dag-processor from the built image.
+- CI's Terraform is pinned after HashiCorp's CI breach (HCSEC-2026-64, 2026-12-05):
+  `hashicorp/setup-terraform` by commit (v4.0.1) and the CLI at 1.17.3
+  (`TERRAFORM_VERSION` in `ci.yml`, raised by hand). Both predate the breach.
 
 ## Next
 
@@ -45,6 +48,10 @@ _Updated 2026-12-06._
   instead of issues (#19).
 - `ANTHROPIC_API_KEY` secret for Claude PR review (#10) and scheduled reviews (#11); both
   skip cleanly without it.
+- Dependabot during HCSEC-2026-64: the `terraform` entry (Snowflake and Airbyte providers,
+  neither built by HashiCorp) and `github-actions` bumps of `setup-terraform` still open
+  weekly PRs. HashiCorp asks for no automated upgrades until it closes the bulletin;
+  pause either, or keep reviewing each PR by hand.
 
 ## Blocked on
 

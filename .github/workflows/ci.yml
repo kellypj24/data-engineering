@@ -14,6 +14,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Exact Terraform CLI for every job. A range installs whatever HashiCorp released
+# last; Dependabot does not track this value, so raise it by hand.
+env:
+  TERRAFORM_VERSION: "1.17.3"
+
 jobs:
   detect-changes:
     runs-on: ubuntu-latest
@@ -199,9 +204,9 @@ jobs:
         working-directory: extract_load/airbyte/terraform
     steps:
       - uses: actions/checkout@v7
-      - uses: hashicorp/setup-terraform@v4
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
-          terraform_version: ">=1.6.0"
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
       - name: Terraform format check
         run: terraform fmt -check -recursive
       - name: Terraform init
@@ -227,9 +232,9 @@ jobs:
         working-directory: ${{ matrix.dir }}
     steps:
       - uses: actions/checkout@v7
-      - uses: hashicorp/setup-terraform@v4
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
-          terraform_version: ">=1.6.0"
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
       - name: Terraform format check
         run: terraform fmt -check -recursive
       - name: Terraform init
@@ -533,9 +538,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
-      - uses: hashicorp/setup-terraform@v4
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
-          terraform_version: ">=1.6.0"
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
       - name: Run hooks on every file
         env:
           SKIP: lint-dagster,lint-airflow,lint-prefect,lint-temporal,lint-dbt,lint-dlt,lint-file-export,lint-sensitive-scan,lint-claude-review,lint-release-diff,lint-dagster-status
