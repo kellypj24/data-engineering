@@ -63,10 +63,7 @@ updates:
       - /infrastructure/terraform/snowflake
     schedule:
       interval: weekly
-    # HOLD (HCSEC-2026-64): 0 opens no version-update PRs. HashiCorp's CI was breached
-    # on 2026-12-05 and it asks for no automated upgrades of Terraform or providers
-    # until it closes the bulletin. Back to 3 then. Security-update PRs still open.
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 3
     groups:
       terraform-minor-patch:
         patterns: ["*"]
@@ -81,7 +78,3 @@ updates:
       actions-minor-patch:
         patterns: ["*"]
         update-types: [minor, patch]
-    # HOLD (HCSEC-2026-64): no bumps of HashiCorp's Actions (setup-terraform is pinned
-    # by commit in ci.yml) until HashiCorp closes the bulletin. Remove this then.
-    ignore:
-      - dependency-name: "hashicorp/*"
