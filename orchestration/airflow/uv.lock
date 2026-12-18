@@ -515,15 +515,15 @@ wheels = [
 
 [[package]]
 name = "apache-airflow-providers-standard"
-version = "1.22.0"
+version = "1.22.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "apache-airflow" },
     { name = "apache-airflow-providers-common-compat" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/45/83/4e0b1679994f5e2510c25856d523e026435a85c9fea8c161ac737f4dd831/apache_airflow_providers_standard-1.22.0.tar.gz", hash = "sha256:d88c232fa32b26b29ef4a81ba7e6502ac6b60eb0e929f6511a641f6df31a6453", size = 261623, upload-time = "2026-11-23T19:17:02.172Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e9/af/0bc515412ccc966e72a6df32d8dc41f5628b5b2a0ef0c62912cba1421d38/apache_airflow_providers_standard-1.22.1.tar.gz", hash = "sha256:bdae65101ccd0297ccca3eb44106049d14f593f8b41f298948bcce7fd820e4a3", size = 261892, upload-time = "2026-12-08T20:00:49.571Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6b/24/84ed25a1c72e5d976954c733aa4047ebbf625b10eed3a48c9ef6622693f4/apache_airflow_providers_standard-1.22.0-py3-none-any.whl", hash = "sha256:22ec1f5b3233703b982d97f112ede9595b51239f4adcadba0379b9ef070fa87e", size = 177978, upload-time = "2026-11-23T19:16:36.386Z" },
+    { url = "https://files.pythonhosted.org/packages/21/a3/851b65e6dae9850ab651baf40c0b2f8d43d64ed3d2e6feed4630c3582bcc/apache_airflow_providers_standard-1.22.1-py3-none-any.whl", hash = "sha256:7da98fa7ecaa4184fe35fc952aae480b67b03eee2ebc3cbd5824ed2e87acdde0", size = 177964, upload-time = "2026-12-08T20:00:13.195Z" },
 ]
 
 [[package]]
