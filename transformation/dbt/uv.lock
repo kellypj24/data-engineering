@@ -556,7 +556,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/ab/c0/f91711a1feedb7175
 
 [[package]]
 name = "dbt-duckdb"
-version = "1.11.1"
+version = "1.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dbt-adapters" },
@@ -564,9 +564,9 @@ dependencies = [
     { name = "dbt-core" },
     { name = "duckdb" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f8/94/b72a93bf25812f69c1db2d69231a0f90597b2ac00e50686e837e3fab0efb/dbt_duckdb-1.11.1.tar.gz", hash = "sha256:4fe54c1aea840ccf4725a01851049be2bbe2d4c023faaad044c616505c780b45", size = 205777, upload-time = "2026-10-26T16:39:42.304Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/60/ad/fcdbf2068ed90b2e9f092b6dafc91a2d171cf535c3e60dfeb4d987047ec5/dbt_duckdb-1.12.0.tar.gz", hash = "sha256:9c036ce894c7018b292bf3b4ce8f966e063d876984259db55ff71f65df9a3137", size = 241147, upload-time = "2026-12-14T17:39:21.498Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/86/86/e03b77fe7c5298d89df933a541ddf530d462684626d4347e8132d4e8fb57/dbt_duckdb-1.11.1-py3-none-any.whl", hash = "sha256:81340c41a1bd0f8189109d3a61c394c08a636e482af0124a06765e9a41f44bcd", size = 109228, upload-time = "2026-10-26T16:39:40.776Z" },
+    { url = "https://files.pythonhosted.org/packages/ff/cf/452edc5b5ec33af68d7be342f07f59f74f40fed293a3587b64de15da1363/dbt_duckdb-1.12.0-py3-none-any.whl", hash = "sha256:dec5ae86a5e87d0939a64d7725aa4a909c85f037f6d53dc4f0979bd3c7a41ed8", size = 132987, upload-time = "2026-12-14T17:39:19.965Z" },
 ]
 
 [[package]]
@@ -2834,7 +2834,7 @@ wheels = [
 
 [[package]]
 name = "sqlfluff"
-version = "4.6.0"
+version = "4.6.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "chardet" },
@@ -2849,14 +2849,14 @@ dependencies = [
     { name = "tblib" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/77/b7/b25e6d46d0d5df83f0d0a456d8df59cc299ece4c4a1aa6d9633037fc3e71/sqlfluff-4.6.0.tar.gz", hash = "sha256:a5531db24eed69908a1137e292bebad746c9cd63815c93ce7d90bfd293caa569", size = 1262190, upload-time = "2026-12-03T18:23:13.246Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b1/66/9745656de9d2dbdd6aec3e8838510f2095d4c9a4280f211dd5f6c5da1206/sqlfluff-4.6.1.tar.gz", hash = "sha256:ef6a3021487ccb0827278bc97fb32afe953a2e275e3ad23ff42cdd0648aa798e", size = 1288484, upload-time = "2026-12-17T00:39:52.767Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/52/da/39bddb27df91823e00c5815fb9bdda1f2f37f4f3d8c641f89284cbd9258f/sqlfluff-4.6.0-py3-none-any.whl", hash = "sha256:90bec487c9ec18f63e48d9a93e8b24cd05a745a53871f5b1d1a319f2f9155e1c", size = 1221343, upload-time = "2026-12-03T18:23:11.912Z" },
+    { url = "https://files.pythonhosted.org/packages/cd/df/f1afc74df86f62f03435daf99104a94dd54b46f230572c2e398dba5dff2e/sqlfluff-4.6.1-py3-none-any.whl", hash = "sha256:d2468aae545fcc34f4371aae54909effa138be2102d6252be6fe5887f9a28b96", size = 1244369, upload-time = "2026-12-17T00:39:51.144Z" },
 ]
 
 [[package]]
 name = "sqlfluff-templater-dbt"
-version = "4.6.0"
+version = "4.6.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dbt-core" },
@@ -2864,9 +2864,9 @@ dependencies = [
     { name = "packaging" },
     { name = "sqlfluff" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2f/32/471d226bbb5161303161795f0fbf9cb94d1e34857b5959ba2774c83dd28e/sqlfluff_templater_dbt-4.6.0.tar.gz", hash = "sha256:9102f9a5649b08479fb9368bb3c2870791c131e19ae153d2981d9a9dc7a41a5b", size = 16399, upload-time = "2026-12-03T18:24:19.239Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/92/b9/63137cce6dfc2f7675c8b25c029180b6ec48dbac9b7ebddba35ecc6a66c4/sqlfluff_templater_dbt-4.6.1.tar.gz", hash = "sha256:4848c01e776a89ce81f155454ec72da9a7e5ab077e5bcffe65790dfcda5de4a8", size = 16663, upload-time = "2026-12-17T00:39:59.141Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/de/68/309afe1426fe4f09754733afc1b275587d8b23d6c9acb684f90c825de9f9/sqlfluff_templater_dbt-4.6.0-py3-none-any.whl", hash = "sha256:84a1284e479d42ae5101a870e58ffe88b3e1a591b09f9138033bc07249214a47", size = 15883, upload-time = "2026-12-03T18:24:18.429Z" },
+    { url = "https://files.pythonhosted.org/packages/04/99/e18bfac0314368b3a0f9f8245fea0a03a16c7ffeb94007cb913b9bfe3b4f/sqlfluff_templater_dbt-4.6.1-py3-none-any.whl", hash = "sha256:f5f2ad332bc0a9f8c1d6d706c4d9866fb41588a3510ffdad196a175bfabf2348", size = 16076, upload-time = "2026-12-17T00:39:58.027Z" },
 ]
 
 [[package]]
